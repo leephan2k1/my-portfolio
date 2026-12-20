@@ -13,7 +13,7 @@ export function TimeLineCard({ desc, title, icon }: TimeLineCardProps) {
             <div className="card md:max-w-lg p-5 rounded-md my-3 dark:bg-[#0f0f0f] bg-gray-100">
                 <h2 className="mx-auto">{title}</h2>
                 {desc.map((item) => {
-                    return <p className="py-7">{item}</p>;
+                    return <p key={item} className="py-7">{item}</p>;
                 })}
             </div>
         </div>
