@@ -90,6 +90,7 @@ export const getStaticProps: GetStaticProps = async () => {
     const objId = new ObjectId(process.env.DESC_MONGO_OBJECT_ID);
 
     const data = await db.collection('description').findOne({ _id: objId });
+    if (!data) throw new Error('Description document not found: check DESC_MONGO_OBJECT_ID');
 
     const { _id, ...rest } = data;
 
