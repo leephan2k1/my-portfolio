@@ -31,6 +31,7 @@ export interface Project {
     pjDemo: string;
     pjGithub: string;
     pjDesc: string;
+    pjRole?: string;
     pjStacks: {
         techCover: string;
         techTitle: string;
