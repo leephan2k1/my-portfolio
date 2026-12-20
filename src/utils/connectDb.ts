@@ -28,17 +28,12 @@ export async function connectToDatabase() {
         return { client: cachedClient, db: cachedDb };
     }
 
-    const client = await MongoClient.connect(uri, {
-        //@ts-ignore
-        useNewUrlParser: true,
-        useUnifiedTopology: true,
-    });
+    const client = new MongoClient(uri);
+    cachedClient = client.connect();
+    const connectedClient = await cachedClient;
+    const db = connectedClient.db(dbName);
 
-    //@ts-ignore
-    const db = await client.db(dbName);
-
-    cachedClient = client;
     cachedDb = db;
 
-    return { client, db };
+    return { client: connectedClient, db };
 }

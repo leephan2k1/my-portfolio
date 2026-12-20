@@ -14,7 +14,7 @@ export default function ContactForm() {
                 },
                 duration: 3000,
             });
-        } else if (state.errors.length && !state.submitting) {
+        } else if (state.errors?.getFormErrors().length && !state.submitting) {
             toast.error('Oops! Please try again in a few minutes', {
                 style: {
                     zIndex: 999,
