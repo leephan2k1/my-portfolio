@@ -26,6 +26,11 @@ export default function ProjectItem({ reverse, project }: ProjectItemProps) {
                 <p className="md:px-0 px-2 text-center dark:text-gray-300">
                     {project?.pjDesc}
                 </p>
+                {project.pjRole && (
+                    <p className="md:px-0 px-2 text-center dark:text-gray-300">
+                        <strong>My role:</strong> {project.pjRole}
+                    </p>
+                )}
                 <h3 className="font-semibold">Tech stack:</h3>
                 <div className="absolute-center w-full flex-wrap space-x-4">
                     {project?.pjStacks.length &&
